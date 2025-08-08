@@ -1,0 +1,1 @@
+Modern restaurant management system with Next.js/TypeScript frontend and Node.js/MongoDB backend. Features menu management, ordering, admin dashboard, and role-based access control.

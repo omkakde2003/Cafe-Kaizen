@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Kaizen - Modern Cafe Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .font-display { font-family: 'Playfair Display', serif; }
+        .btn-primary { @apply bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200; }
+        .btn-secondary { @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200; }
+        .card { @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6; }
+        .input-field { @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent; }
+        .menu-item { @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow duration-200; }
+        .status-badge { @apply px-2 py-1 rounded-full text-xs font-medium; }
+        .status-pending { @apply bg-yellow-100 text-yellow-800; }
+        .status-preparing { @apply bg-blue-100 text-blue-800; }
+        .status-ready { @apply bg-green-100 text-green-800; }
+        .status-delivered { @apply bg-gray-100 text-gray-800; }
+        .text-gradient { @apply bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">K</span>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-display font-bold text-orange-600">Cafe Kaizen</h1>
+                        <p class="text-sm text-gray-600">Japanese-Inspired Cuisine</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="showCustomerPortal()" class="btn-primary">Customer Portal</button>
+                    <button onclick="showAdminPanel()" class="btn-secondary">Admin Panel</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Homepage -->
+        <div id="homepage" class="min-h-screen">
+            <!-- Hero Section -->
+            <section class="py-20 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto text-center">
+                    <h1 class="text-5xl md:text-6xl font-display font-bold text-orange-600 mb-6">
+                        Welcome to Cafe Kaizen
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                        Experience the finest Japanese-inspired cuisine in Pune. From authentic ramen and sushi 
+                        to modern fusion dishes, we bring you the best of Asian flavors.
+                    </p>
+                    
+                    <!-- Navigation Cards -->
+                    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+                        <div class="card group cursor-pointer" onclick="showCustomerPortal()">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                                <span class="text-2xl">🛒</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Order Online</h3>
+                            <p class="text-gray-600 mb-6">
+                                Browse our menu, place your order, and get delicious food delivered to your doorstep 
+                                or ready for pickup.
+                            </p>
+                            <div class="flex items-center justify-center text-orange-600 font-medium">
+                                <span>Start Ordering</span>
+                                <span class="ml-2">→</span>
+                            </div>
+                        </div>
+
+                        <div class="card group cursor-pointer" onclick="showAdminPanel()">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                                <span class="text-2xl">⚙️</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Admin Panel</h3>
+                            <p class="text-gray-600 mb-6">
+                                Manage orders, track deliveries, monitor tables, and handle cafe operations 
+                                from the admin dashboard.
+                            </p>
+                            <div class="flex items-center justify-center text-blue-600 font-medium">
+                                <span>Access Admin</span>
+                                <span class="ml-2">→</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🍜</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Authentic Ramen</h3>
+                            <p class="text-gray-600">Rich broths, fresh noodles, and premium toppings</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🍣</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Fresh Sushi</h3>
+                            <p class="text-gray-600">Handcrafted rolls with the finest ingredients</p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🚚</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Fast Delivery</h3>
+                            <p class="text-gray-600">Quick delivery to your location in Hinjewadi</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-display font-bold text-gray-900 mb-4">Visit Us</h2>
+                        <p class="text-gray-600">We're located in the heart of Hinjewadi</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-8 max-w-2xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Location</h3>
+                                <div class="flex items-start mb-4">
+                                    <span class="text-orange-500 mr-3 mt-0.5">📍</span>
+                                    <div>
+                                        <p class="text-gray-900 font-medium">Cafe Kaizen</p>
+                                        <p class="text-gray-600">R9 Life Republic, Hinjewadi, Marunji, Pune 411033</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Contact</h3>
+                                <div class="flex items-center mb-4">
+                                    <span class="text-orange-500 mr-3">📞</span>
+                                    <span class="text-gray-900">+91 85302 57568</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-orange-500 mr-3">🕐</span>
+                                    <span class="text-gray-900">11:00 AM - 11:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Customer Portal -->
+        <div id="customer-portal" class="hidden min-h-screen">
+            <!-- Customer content will be loaded here -->
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="hidden min-h-screen">
+            <!-- Admin content will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-xl font-display font-bold mb-2">Cafe Kaizen</h3>
+                <p class="text-gray-400 mb-4">Japanese-Inspired Cuisine in Pune</p>
+                <div class="flex justify-center space-x-6 text-sm text-gray-400">
+                    <span>© 2024 Cafe Kaizen</span>
+                    <span>•</span>
+                    <span>All rights reserved</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu data
+        const menuItems = [
+            {
+                id: 'ramen-1',
+                name: 'Tonkotsu Ramen',
+                description: 'Rich pork bone broth with chashu pork, soft-boiled egg, and fresh vegetables',
+                price: 280,
+                category: 'ramen',
+                image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop',
+                available: true,
+                preparationTime: 15,
+                spicy: false,
+                vegetarian: false,
+            },
+            {
+                id: 'sushi-1',
+                name: 'California Roll',
+                description: 'Crab, avocado, and cucumber with tobiko',
+                price: 180,
+                category: 'sushi',
+                image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop',
+                available: true,
+                preparationTime: 8,
+                spicy: false,
+                vegetarian: false,
+            },
+            {
+                id: 'burger-1',
+                name: 'Teriyaki Chicken Burger',
+                description: 'Grilled chicken with teriyaki sauce, lettuce, and tomato',
+                price: 200,
+                category: 'burgers',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop',
+                available: true,
+                preparationTime: 12,
+                spicy: false,
+                vegetarian: false,
+            },
+            {
+                id: 'mocktail-1',
+                name: 'Lychee Mojito',
+                description: 'Fresh mint, lime, and lychee with soda',
+                price: 160,
+                category: 'mocktail',
+                image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop',
+                available: true,
+                preparationTime: 5,
+                spicy: false,
+                vegetarian: true,
+            }
+        ];
+
+        // Cart functionality
+        let cart = [];
+        let selectedCategory = 'all';
+
+        const categories = [
+            { id: 'all', name: 'All Items', icon: '🍽️' },
+            { id: 'ramen', name: 'Ramen', icon: '🍜' },
+            { id: 'sushi', name: 'Sushi', icon: '🍣' },
+            { id: 'burgers', name: 'Burgers', icon: '🍔' },
+            { id: 'mocktail', name: 'Mocktails', icon: '🍹' },
+        ];
+
+        function showCustomerPortal() {
+            document.getElementById('homepage').classList.add('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('customer-portal').classList.remove('hidden');
+            loadCustomerPortal();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('homepage').classList.add('hidden');
+            document.getElementById('customer-portal').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('hidden');
+            loadAdminPanel();
+        }
+
+        function showHomepage() {
+            document.getElementById('customer-portal').classList.add('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('homepage').classList.remove('hidden');
+        }
+
+        function loadCustomerPortal() {
+            const customerPortal = document.getElementById('customer-portal');
+            customerPortal.innerHTML = `
+                <!-- Header -->
+                <header class="bg-white shadow-sm sticky top-0 z-50">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-center py-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">K</span>
+                                </div>
+                                <div class="ml-3">
+                                    <h1 class="text-xl font-display font-bold text-orange-600">Cafe Kaizen</h1>
+                                    <p class="text-sm text-gray-600">Order Online</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <button onclick="showHomepage()" class="text-gray-600 hover:text-gray-800">
+                                    ← Back
+                                </button>
+                                <button onclick="toggleCart()" class="relative bg-orange-500 text-white p-2 rounded-lg hover:bg-orange-600 transition-colors">
+                                    🛒
+                                    ${cart.length > 0 ? `<span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">${cart.reduce((total, item) => total + item.quantity, 0)}</span>` : ''}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <!-- Category Filter -->
+                    <div class="mb-8">
+                        <div class="flex flex-wrap gap-2">
+                            ${categories.map((category) => `
+                                <button
+                                    onclick="filterCategory('${category.id}')"
+                                    class="px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                                        selectedCategory === category.id
+                                            ? 'bg-orange-500 text-white'
+                                            : 'bg-white text-gray-700 hover:bg-orange-50'
+                                    }"
+                                >
+                                    <span class="mr-2">${category.icon}</span>
+                                    ${category.name}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Menu Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        ${getFilteredItems().map((item) => `
+                            <div class="menu-item">
+                                <div class="relative">
+                                    <img
+                                        src="${item.image}"
+                                        alt="${item.name}"
+                                        class="w-full h-48 object-cover rounded-lg mb-4"
+                                    />
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-start">
+                                        <h3 class="font-semibold text-gray-900">${item.name}</h3>
+                                        <span class="text-orange-600 font-bold">₹${item.price}</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">${item.description}</p>
+                                    
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        ${item.spicy ? '<span class="bg-red-100 text-red-800 px-2 py-1 rounded">Spicy</span>' : ''}
+                                        ${item.vegetarian ? '<span class="bg-green-100 text-green-800 px-2 py-1 rounded">Veg</span>' : ''}
+                                        <span>${item.preparationTime} min</span>
+                                    </div>
+                                    
+                                    ${item.available ? `
+                                        <button
+                                            onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})"
+                                            class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition-colors font-medium"
+                                        >
+                                            Add to Cart
+                                        </button>
+                                    ` : '<div class="text-center text-gray-500 py-2">Not Available</div>'}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Cart Sidebar -->
+                <div id="cart-sidebar" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+                    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl">
+                        <div class="p-6 h-full flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-xl font-bold">Your Cart</h2>
+                                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">✕</button>
+                            </div>
+
+                            ${cart.length === 0 ? `
+                                <div class="flex-1 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 text-gray-300 mx-auto mb-4">🛒</div>
+                                        <p class="text-gray-500">Your cart is empty</p>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="flex-1 overflow-y-auto space-y-4">
+                                    ${cart.map((item) => `
+                                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                                            <img
+                                                src="${item.menuItem.image}"
+                                                alt="${item.menuItem.name}"
+                                                class="w-16 h-16 object-cover rounded"
+                                            />
+                                            <div class="flex-1">
+                                                <h3 class="font-medium">${item.menuItem.name}</h3>
+                                                <p class="text-sm text-gray-600">₹${item.price}</p>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button onclick="updateQuantity('${item.menuItem.id}', ${item.quantity - 1})" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">-</button>
+                                                <span class="w-8 text-center">${item.quantity}</span>
+                                                <button onclick="updateQuantity('${item.menuItem.id}', ${item.quantity + 1})" class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center">+</button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <div class="border-t pt-4">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="font-semibold">Total:</span>
+                                        <span class="font-bold text-xl">₹${getTotalAmount()}</span>
+                                    </div>
+                                    <button onclick="showCheckout()" class="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+                                        Proceed to Checkout
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadAdminPanel() {
+            const adminPanel = document.getElementById('admin-panel');
+            adminPanel.innerHTML = `
+                <!-- Header -->
+                <header class="bg-white shadow-sm">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-center py-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">A</span>
+                                </div>
+                                <div class="ml-3">
+                                    <h1 class="text-xl font-display font-bold text-blue-600">Admin Panel</h1>
+                                    <p class="text-sm text-gray-600">Cafe Kaizen Management</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <button onclick="showHomepage()" class="text-gray-600 hover:text-gray-800">
+                                    ← Back
+                                </button>
+                                <span class="text-sm text-gray-600">${new Date().toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Navigation -->
+                <nav class="bg-white border-b">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex space-x-8">
+                            <button onclick="showAdminTab('dashboard')" class="flex items-center py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium text-sm">
+                                📊 Dashboard
+                            </button>
+                            <button onclick="showAdminTab('orders')" class="flex items-center py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium text-sm">
+                                📦 Orders
+                            </button>
+                            <button onclick="showAdminTab('tables')" class="flex items-center py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium text-sm">
+                                🪑 Tables
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <div id="admin-content">
+                        <!-- Dashboard content will be loaded here -->
+                    </div>
+                </div>
+            `;
+            showAdminTab('dashboard');
+        }
+
+        function showAdminTab(tab) {
+            const adminContent = document.getElementById('admin-content');
+            
+            if (tab === 'dashboard') {
+                adminContent.innerHTML = `
+                    <div class="space-y-6">
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="card">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <span class="text-2xl">📦</span>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm font-medium text-gray-600">Total Orders</p>
+                                        <p class="text-2xl font-bold text-gray-900">12</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <span class="text-2xl">⏳</span>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm font-medium text-gray-600">Pending Orders</p>
+                                        <p class="text-2xl font-bold text-gray-900">3</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <span class="text-2xl">💰</span>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm font-medium text-gray-600">Today's Revenue</p>
+                                        <p class="text-2xl font-bold text-gray-900">₹8,450</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <span class="text-2xl">🪑</span>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm font-medium text-gray-600">Table Utilization</p>
+                                        <p class="text-2xl font-bold text-gray-900">67%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Orders -->
+                        <div class="card">
+                            <h3 class="text-lg font-semibold mb-4">Recent Orders</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-4">
+                                            <span class="text-lg">⏳</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">Rahul Sharma</p>
+                                            <p class="text-sm text-gray-600">₹820 • Delivery</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="status-badge status-pending">Pending</span>
+                                        <button class="text-blue-600 hover:text-blue-700">👁️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'orders') {
+                adminContent.innerHTML = `
+                    <div class="space-y-6">
+                        <h2 class="text-2xl font-bold">Order Management</h2>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold mb-4">Order #order-1</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-medium mb-2">Customer Details</h4>
+                                    <div class="space-y-1 text-sm">
+                                        <p><strong>Name:</strong> Rahul Sharma</p>
+                                        <p><strong>Phone:</strong> +91 98765 43210</p>
+                                        <p><strong>Address:</strong> Flat 201, Building A, Hinjewadi Phase 1</p>
+                                        <p><strong>Type:</strong> Delivery</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-2">Order Items</h4>
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-sm">
+                                            <span>Tonkotsu Ramen x 2</span>
+                                            <span>₹560</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>California Roll x 1</span>
+                                            <span>₹180</span>
+                                        </div>
+                                        <div class="border-t pt-1 mt-2">
+                                            <div class="flex justify-between font-semibold">
+                                                <span>Total</span>
+                                                <span>₹740</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex space-x-2">
+                                        <button class="btn-primary text-sm">Start Preparing</button>
+                                    </div>
+                                    <div class="text-sm text-gray-600">
+                                        Payment: Paid
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'tables') {
+                adminContent.innerHTML = `
+                    <div class="space-y-6">
+                        <h2 class="text-2xl font-bold">Table Management</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                            <div class="card text-center border-red-200 bg-red-50">
+                                <div class="text-2xl font-bold text-gray-900 mb-2">Table 1</div>
+                                <div class="text-sm text-gray-600 mb-2">Capacity: 4</div>
+                                <div class="status-badge status-pending">Occupied</div>
+                            </div>
+                            <div class="card text-center border-green-200 bg-green-50">
+                                <div class="text-2xl font-bold text-gray-900 mb-2">Table 2</div>
+                                <div class="text-sm text-gray-600 mb-2">Capacity: 6</div>
+                                <div class="status-badge status-ready">Available</div>
+                            </div>
+                            <div class="card text-center border-green-200 bg-green-50">
+                                <div class="text-2xl font-bold text-gray-900 mb-2">Table 3</div>
+                                <div class="text-sm text-gray-600 mb-2">Capacity: 4</div>
+                                <div class="status-badge status-ready">Available</div>
+                            </div>
+                            <div class="card text-center border-red-200 bg-red-50">
+                                <div class="text-2xl font-bold text-gray-900 mb-2">Table 4</div>
+                                <div class="text-sm text-gray-600 mb-2">Capacity: 2</div>
+                                <div class="status-badge status-pending">Occupied</div>
+                            </div>
+                            <div class="card text-center border-green-200 bg-green-50">
+                                <div class="text-2xl font-bold text-gray-900 mb-2">Table 5</div>
+                                <div class="text-sm text-gray-600 mb-2">Capacity: 4</div>
+                                <div class="status-badge status-ready">Available</div>
+                            </div>
+                            <div class="card text-center border-yellow-200 bg-yellow-50">
+                                <div class="text-2xl font-bold text-gray-900 mb-2">Table 6</div>
+                                <div class="text-sm text-gray-600 mb-2">Capacity: 6</div>
+                                <div class="status-badge status-preparing">Reserved</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function getFilteredItems() {
+            return selectedCategory === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === selectedCategory);
+        }
+
+        function filterCategory(category) {
+            selectedCategory = category;
+            loadCustomerPortal();
+        }
+
+        function addToCart(item) {
+            const existing = cart.find(cartItem => cartItem.menuItem.id === item.id);
+            if (existing) {
+                cart = cart.map(cartItem => 
+                    cartItem.menuItem.id === item.id 
+                        ? { ...cartItem, quantity: cartItem.quantity + 1 }
+                        : cartItem
+                );
+            } else {
+                cart.push({ menuItem: item, quantity: 1, price: item.price });
+            }
+            alert(`${item.name} added to cart!`);
+        }
+
+        function updateQuantity(itemId, quantity) {
+            if (quantity <= 0) {
+                cart = cart.filter(item => item.menuItem.id !== itemId);
+            } else {
+                cart = cart.map(item => 
+                    item.menuItem.id === itemId 
+                        ? { ...item, quantity }
+                        : item
+                );
+            }
+            loadCustomerPortal();
+        }
+
+        function getTotalAmount() {
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.toggle('hidden');
+        }
+
+        function showCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Checkout functionality would be implemented here. Total: ₹' + getTotalAmount());
+        }
+    </script>
+</body>
+</html> 
